@@ -24,6 +24,8 @@ with sync_playwright() as p:
             for page in pages:
                 vals.append(page.evaluate("""v=>{setExit(v);return ['payouts','holder-payouts','delta-text','holder-delta','math-result'].map(id=>document.getElementById(id).textContent)}""",i/2))
             assert vals[0]==vals[1],(name,i,vals)
+            if name=='mobile':
+                assert pages[1].evaluate("Array.from(document.querySelectorAll('.payout-table td:not(:first-child),.payout-table th:not(:first-child)')).every(c=>c.scrollWidth<=c.clientWidth+1)"),(i,'mobile numeric cell overflow')
         after=pages[1]
         assert after.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors,errors

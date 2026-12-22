@@ -1,0 +1,28 @@
+name: Chromium acceptance
+on:
+  push:
+    branches: [verification/chromium-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check published demo identity
+        run: echo '7660baad3ff1eaff3143ab23b2336e310b23b8ca2ee33f7133cd49057212c643  index.html' | sha256sum -c -
+      - name: Independent calculations and DOM contract tests
+        run: |
+          node qa/check_ui.js
+          python qa/check_waterfall.py
+      - name: Install supported Chromium
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Run desktop and mobile acceptance
+        run: python qa/chromium_smoke.py

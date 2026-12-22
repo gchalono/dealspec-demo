@@ -50,6 +50,11 @@ details{margin-top:16px;padding:13px 0}summary{font-size:15px}.detail-copy p{mar
 <p class="disclosure"><strong>Fictional transaction throughout.</strong> The findings are precomputed annotations; only the bounded waterfall and navigation run live in the browser. No original documents, live extraction, legal determinations or backend are involved.</p>
 </header>
 <section class="walk" aria-labelledby="walk-title"><div><strong id="walk-title">Guided walkthrough (about 60 seconds, untimed)</strong><p id="walk-text" aria-live="polite">Start with a single material change: the draft doubles the approved liquidation preference.</p><div id="walk-steps" class="walk-steps" aria-label="Walkthrough steps"></div></div><div class="walk-actions"><button id="walk-prev" class="button secondary" type="button" disabled>Back</button><button id="walk-next" class="button" type="button">Start walkthrough</button></div></section>
+<div class="prose" role="search" aria-label="Filter presentation sections" style="margin:24px auto">
+<label for="section-filter" style="font-weight:650;display:block;margin-bottom:6px">Filter presentation sections</label>
+<input id="section-filter" type="search" autocomplete="off" aria-label="Filter presentation sections" placeholder="Search section content" style="display:block;width:100%;max-width:420px;padding:9px;border:1px solid #b9c4b9;border-radius:4px" />
+<p id="section-filter-status" role="status" aria-live="polite" class="muted">All sections shown.</p>
+</div>
 <section id="problem" class="section">
 <div class="prose"><h2><span class="section-no">01</span> The problem</h2>
 <p>Aster Vale Robotics, Inc. raised a fictional Series A and is now considering a Series B investment from Juniper Pilot Fund I, LP. The investment committee approved a $3m Series B at $3 per share with a 1× non-participating liquidation preference. The subsequent draft charter says 2×. The capital commitment is unchanged, but the potential claim on exit proceeds doubles.</p>
@@ -182,4 +187,9 @@ renderFinding();renderRights('all');setExit(8);
 
 $('inspect-schedule').addEventListener('click',()=>chooseEvidence('E01'));
 $('inspect-report').addEventListener('click',()=>chooseEvidence('E02'));
+(function(){
+  const input=document.getElementById('section-filter');
+  const status=document.getElementById('section-filter-status');
+  input.addEventListener('input',()=>{status.textContent='Search: '+input.value;});
+})();
 </script></body></html>

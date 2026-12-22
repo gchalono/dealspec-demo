@@ -26,3 +26,21 @@ python3 qa/chromium_smoke.py
 Author-side local checks: 342 scenario/multiple comparisons (161 slider positions × two, 10 additional odd-cent exits × two), 171 paired holder attribution checks, all cent reconciliations, 5 findings, 9 exact source highlights, 4 walkthrough steps, 8 presets and 29 contextual links. No class-payout discrepancies or unresolved statuses in the tested modeled range. Browser acceptance must be checked for the exact candidate workflow revision; prior public v2's Chromium success cannot substitute. Independent reviewer acceptance remains a separate gate.
 
 Design references: [ConvNetJS](https://github.com/karpathy/convnetjs), [Circuit Tracing](https://www.anthropic.com/research/open-source-circuit-tracing), [Segment Anything](https://segment-anything.metademolab.com/demo), [Depth Pro](https://machinelearning.apple.com/research/depth-pro), and [Fred Hohman's research portfolio](https://fredhohman.com/). No branding or external code copied.
+
+## Research article presentation candidate
+
+Stacked on public remediation commit `9e5e27dc68a32395bd58adf757a40a8b6c330b1c`. The previous remediation remains subject to independent acceptance. Do not deploy the presentation candidate until both review gates are closed. The public demo's current deployed version is unchanged by this branch.
+
+The presentation is a vertical article (problem, economics, evidence, reconciliation, unknowns, conceptual architecture, evaluation). The entire original script is preserved byte-for-byte as a prefix; only two reconciliation evidence-link handlers are appended. All fictional data and financial conventions are unchanged. The recorded baseline metrics are author-side results from [CI 50935041053](https://github.com/gchalono/dealspec-demo/actions/runs/50935041053), 21 December 2026. They do not assert independent approval. For the presentation candidate, inspect its exact commit and branch CI, including full-page before/after screenshots at desktop, tablet and mobile widths.
+
+Additional checks:
+
+```sh
+git show 9e5e27dc68a32395bd58adf757a40a8b6c330b1c:index.html > /tmp/dealspec-remediation.html
+python qa/check_presentation.py /tmp/dealspec-remediation.html
+python qa/visual_comparison.py /tmp/dealspec-remediation.html /tmp/dealspec-screenshots
+```
+
+The latter compares all 161 slider positions at each viewport and captures screenshots of the remediation baseline and candidate. The browser tests exercise keyboard focus, evidence links, controls, console, network and overflow. These checks support engineering review, not a general accessibility audit or independent reviewer sign-off.
+
+Presentation inspirations: [ConvNetJS](https://cs.stanford.edu/people/karpathy/convnetjs/) (browser-native utility), [Circuit Tracing](https://www.anthropic.com/research/open-source-circuit-tracing) (trace conclusions to supporting components), [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (controls adjacent to explanation), [LLM Visualization](https://bbycroft.net/llm) (progressive walkthrough), [Depth Pro](https://machinelearning.apple.com/research/depth-pro) (abstract and reproducible research context), [Fred Hohman](https://fredhohman.com/) (editorial project presentation). No third-party design, assets or scripts imported.

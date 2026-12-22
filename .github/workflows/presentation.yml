@@ -1,0 +1,43 @@
+name: Research article presentation checks
+on:
+  push:
+    branches: [review/vertical-research-article-v2]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify identity and compare baseline
+        run: |
+          git show 9e5e27dc68a32395bd58adf757a40a8b6c330b1c:index.html > "$RUNNER_TEMP/baseline.html"
+          echo '81e6b2ce5f2a0e1ba25397bc0e4ea4927ce25e7f82e7fd04900fad9c9c212da6  '"$RUNNER_TEMP/baseline.html" | sha256sum -c -
+          python qa/check_presentation.py "$RUNNER_TEMP/baseline.html"
+          sha256sum index.html
+      - name: Boundary, economic and DOM checks
+        run: |
+          python qa/check_boundary.py
+          node qa/check_ui.js
+          python qa/check_waterfall.py
+      - name: Install supported Chromium
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Desktop, tablet and mobile acceptance
+        run: python qa/chromium_smoke.py
+      - name: Verify all live slider outputs and capture before and after
+        run: python qa/visual_comparison.py "$RUNNER_TEMP/baseline.html" "$RUNNER_TEMP/presentation-screenshots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research-article-before-after
+          path: ${{ runner.temp }}/presentation-screenshots
+          if-no-files-found: warn
+          retention-days: 14

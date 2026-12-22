@@ -1,0 +1,29 @@
+name: Independent acceptance candidate checks
+on:
+  push:
+    branches: [review/independent-acceptance-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify candidate identity
+        run: echo '81e6b2ce5f2a0e1ba25397bc0e4ea4927ce25e7f82e7fd04900fad9c9c212da6  index.html' | sha256sum -c -
+      - name: Boundary, economic and DOM checks
+        run: |
+          python qa/check_boundary.py
+          node qa/check_ui.js
+          python qa/check_waterfall.py
+      - name: Install supported Chromium
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Run desktop and mobile acceptance
+        run: python qa/chromium_smoke.py

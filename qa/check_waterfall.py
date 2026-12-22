@@ -23,6 +23,20 @@ for v in cases:
     floored={k:int(x) for k,x in expected.items()};order=sorted(expected,key=lambda k:expected[k]-floored[k],reverse=True)
     for k in order[:e-sum(floored.values())]: floored[k]+=1
     assert floored=={k:int(x) for k,x in v['cents'].items()} and sum(floored.values())==e,v
+    assert {k:int(x) for k,x in v['holders'].items()}=={'Juniper':floored['A']+floored['B'],'Other':floored['Common']},v
+    assert sum(map(int,v['holders'].values()))==e,v
+pairs={(int(v['exit']),v['multiple']):v for v in cases}
+for exit in set(int(v['exit']) for v in cases):
+    a,b=pairs[exit,1],pairs[exit,2]
+    if a['status']==b['status']=='complete':
+        d={k:int(b['cents'][k])-int(a['cents'][k]) for k in ['A','B','Common']}
+        assert int(b['holders']['Juniper'])-int(a['holders']['Juniper'])==d['A']+d['B']
+        assert int(b['holders']['Other'])-int(a['holders']['Other'])==d['Common']
+        assert sum(d.values())==0
+assert int(pairs[800_000_000,2]['holders']['Juniper'])-int(pairs[800_000_000,1]['holders']['Juniper'])==100_000_000
+assert pairs[400_000_000,1]['holders']==pairs[400_000_000,2]['holders']
+assert pairs[8_000_000_000,1]['cents']==pairs[8_000_000_000,2]['cents']
+print(f'PASS {len(pairs)//2} paired exit attribution checks, cent conservation, $4m/$8m/$80m controls.')
 print(f'PASS {len(cases)} scenario/multiple cases, all exact payout and election outcomes and rounded cent conservation; {sum(v["status"]=="unresolved" for v in cases)} unresolved.')
 for e in [0,400_000_000,800_000_000,1_500_000_000,3_000_000_000,6_000_000_000]:
     print(e//100, [(v['multiple'],v['cents']) for v in cases if int(v['exit'])==e])
